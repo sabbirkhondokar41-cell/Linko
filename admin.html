@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080c16" />
+  <meta name="description" content="LINKO Admin Console — Build Your Android App, Simply. Manage users, APK builds, subscriptions, Appwrite assets, support tickets, and platform settings." />
+  <title>LINKO Admin — Build Your Android App, Simply.</title>
+
+  <!-- Inline LINKO Admin SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='13' fill='url(%23g)'/%3E%3Cpath d='M15 14v16a4 4 0 0 0 4 4h14' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='16' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       LINKO ADMIN DESIGN SYSTEM (2026 SaaS, Mobile-First & High Performance)
+       ========================================================================== */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-soft: rgba(99, 102, 241, 0.14);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+
+      --grad-brand: linear-gradient(135deg, #6366f1 0%, #10b981 100%);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --sidebar-w: 272px;
+      --topbar-h: 66px;
+      --page-pad: 24px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #080c16;
+      --bg-elevated: #0f1628;
+      --bg-card: rgba(17, 25, 45, 0.8);
+      --bg-card-solid: #121a2f;
+      --bg-input: rgba(9, 14, 26, 0.74);
+      --bg-hover: rgba(148, 163, 184, 0.08);
+      --bg-skeleton: rgba(148, 163, 184, 0.12);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-glow: 0 8px 28px rgba(99, 102, 241, 0.22);
+      --mesh-bg:
+        radial-gradient(ellipse 65% 45% at 12% -5%, rgba(99, 102, 241, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 90% 8%, rgba(16, 185, 129, 0.11), transparent 65%);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f3f6fb;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-solid: #ffffff;
+      --bg-input: #f8fafc;
+      --bg-hover: rgba(15, 23, 42, 0.045);
+      --bg-skeleton: rgba(15, 23, 42, 0.08);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.17);
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 8px 24px rgba(99, 102, 241, 0.16);
+      --mesh-bg:
+        radial-gradient(ellipse 65% 45% at 12% -5%, rgba(99, 102, 241, 0.1), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 90% 8%, rgba(16, 185, 129, 0.08), transparent 65%);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-main);
+      background-color: var(--bg-app);
+      background-image: var(--mesh-bg);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .grid > *, .card, .main-col, .view-section { min-width: 0; }
+    .hidden { display: none !important; }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .text-muted { color: var(--text-muted); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-danger { color: var(--danger); }
+    .text-accent { color: var(--accent); }
+    .text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Splash Loader */
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      background: var(--bg-app);
+      background-image: var(--mesh-bg);
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #app-loader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid var(--border-strong);
+      border-top-color: var(--primary);
+      border-right-color: var(--accent);
+      animation: spin 0.75s linear infinite;
+    }
+
+    /* Brand Lockup */
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--grad-brand);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-glow);
+    }
+    .brand-icon-lg { width: 46px; height: 46px; border-radius: 14px; }
+    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.22rem;
+      letter-spacing: -0.03em;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-tag-mini {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 12.5px; }
+    .btn-lg { min-height: 48px; padding: 12px 22px; font-size: 14.5px; }
+    .btn-block { width: 100%; }
+
+    .btn-primary { color: #fff; background: var(--grad-brand); box-shadow: var(--shadow-glow); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-main); }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+    .btn-success {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .btn-success:hover:not(:disabled) { background: var(--accent); color: #fff; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      position: relative;
+      flex-shrink: 0;
+      transition: background var(--transition), color var(--transition);
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .card-subtitle { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .grid { display: grid; gap: 16px; width: 100%; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    /* Forms */
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; width: 100%; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 8px; }
+    .form-hint { font-size: 11.5px; color: var(--text-muted); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .textarea { min-height: 96px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .input-wrap .input { padding-right: 42px; }
+    .input-action {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      border-radius: 8px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+    .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform var(--transition);
+    }
+    .toggle input:checked + .toggle-track { background: var(--primary); }
+    .toggle input:checked + .toggle-track::after { transform: translateX(20px); }
+
+    /* Badges & Skeletons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft); color: #818cf8; }
+    [data-theme="light"] .badge-primary { color: var(--primary-hover); }
+    .badge-success { background: var(--accent-soft); color: var(--accent); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .badge-neutral { background: var(--bg-hover); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    .dot-pulse { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.4s ease-in-out infinite; }
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-skeleton) 25%, rgba(255,255,255,0.08) 50%, var(--bg-skeleton) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: 8px;
+    }
+
+    /* Auth / Verification Gate */
+    #auth-screen {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 450px;
+      padding: 30px 26px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Dashboard Shell */
+    #dashboard-shell { display: flex; min-height: 100dvh; width: 100%; }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      z-index: 50;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar-header {
+      height: var(--topbar-h);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-close-btn { display: none; }
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 12px 12px 4px;
+    }
+    .nav-item {
+      width: 100%;
+      min-height: 41px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 500;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
+    .nav-item.active { background: var(--primary-soft); color: var(--text-main); font-weight: 600; }
+    .nav-item.active svg { color: var(--primary); }
+    .nav-badge {
+      margin-left: auto;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+    .sidebar-footer {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .main-col { flex: 1; display: flex; flex-direction: column; min-height: 100dvh; }
+    .topbar {
+      height: var(--topbar-h);
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--page-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-toggle-btn { display: none; }
+    .page-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--grad-brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .view-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: var(--page-pad);
+    }
+    .view-section { display: none; animation: fadeSlideUp 0.2s ease; }
+    .view-section.active { display: block; }
+
+    .app-footer {
+      padding: 16px var(--page-pad);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* KPIs & Charts */
+    .kpi-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; }
+    .kpi-val { font-family: var(--font-display); font-size: 25px; font-weight: 800; line-height: 1.1; }
+
+    .chart-box {
+      width: 100%;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    .progress-bar { width: 100%; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--grad-brand); transition: width 0.35s ease; }
+
+    /* Filters, Pills & Pagination */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .search-box { flex: 1; min-width: 210px; max-width: 360px; }
+
+    .pill-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .pill-tabs::-webkit-scrollbar { display: none; }
+    .pill-tab {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+    .pill-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Tables -> Mobile Cards */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .data-table th {
+      padding: 11px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+    .data-table tbody tr:hover { background: var(--bg-hover); }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    /* Appwrite Asset Cards */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .asset-card {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .asset-thumb {
+      height: 130px;
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .asset-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Log Terminal */
+    .log-terminal {
+      background: #070b14;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      max-height: 290px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .modal-dialog {
+      width: 100%;
+      max-width: min(680px, calc(100vw - 24px));
+      max-height: calc(100dvh - 24px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-dialog-sm { max-width: min(460px, calc(100vw - 24px)); }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(360px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.2s ease;
+    }
+    .toast-success { border-left: 4px solid var(--accent); }
+    .toast-error { border-left: 4px solid var(--danger); }
+    .toast-info { border-left: 4px solid var(--primary); }
+    .toast-warning { border-left: 4px solid var(--warning); }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .perm-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .perm-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (1440px, 1024px, 768px, 414px, 390px, 375px, 360px, 320px)
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-105%);
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close-btn, .menu-toggle-btn { display: inline-flex; }
+      .card, .topbar, .auth-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--bg-card-solid);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      :root { --page-pad: 14px; --topbar-h: 60px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .input, .select, .textarea { font-size: 16px; }
+
+      .table-mobile-cards thead { display: none; }
+      .table-mobile-cards,
+      .table-mobile-cards tbody,
+      .table-mobile-cards tr,
+      .table-mobile-cards td { display: block; width: 100%; }
+      .table-mobile-cards tbody { display: grid; gap: 12px; }
+      .table-mobile-cards tr {
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+      }
+      .table-mobile-cards td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+        word-break: break-word;
+      }
+      .table-mobile-cards td:last-child { border-bottom: none; padding-bottom: 2px; }
+      .table-mobile-cards td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 12px;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      #toast-container { left: 12px; right: 12px; bottom: 12px; width: auto; }
+    }
+
+    @media (max-width: 420px) {
+      :root { --page-pad: 12px; }
+      .card { padding: 15px; border-radius: var(--radius-md); }
+      .auth-card { padding: 22px 16px; }
+      .page-title { font-size: 15px; }
+      .modal-header, .modal-body, .modal-footer { padding: 14px; }
+      .admin-role-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       1. INITIAL LOADER
+       ======================================================================== -->
+  <div id="app-loader" role="status" aria-live="polite">
+    <div class="brand-lockup">
+      <div class="brand-icon brand-icon-lg">
+        <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+          <path d="M15 14v16a4 4 0 0 0 4 4h14" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="16" r="4.5" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="brand-wordmark">
+        <span class="brand-name" style="font-size: 1.55rem;">LINKO</span>
+        <span class="brand-tag-mini">Admin Console</span>
+      </div>
+    </div>
+    <div class="loader-spinner" aria-hidden="true"></div>
+    <p class="text-muted" style="font-size: 12.5px;">Verifying administrator session…</p>
+  </div>
+
+  <!-- ========================================================================
+       2. ADMIN LOGIN & SERVER-SIDE ROLE VERIFICATION GATE
+       ======================================================================== -->
+  <main id="auth-screen" class="hidden">
+    <section class="auth-card">
+      <div class="brand-lockup" style="margin-bottom: 18px;">
+        <div class="brand-icon brand-icon-lg">
+          <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+            <path d="M15 14v16a4 4 0 0 0 4 4h14" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="16" r="4.5" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="brand-wordmark">
+          <span class="brand-name" style="font-size: 1.45rem;">LINKO Admin</span>
+          <span class="brand-tag-mini">Build Your Android App, Simply.</span>
+        </div>
+      </div>
+
+      <h1 style="font-size: 1.35rem; margin-bottom: 4px;">Administrator Sign In</h1>
+      <p class="text-muted" style="font-size: 13px; margin-bottom: 18px;">
+        Access is verified server-side via Cloudflare Workers &amp; Firebase ID Tokens.
+      </p>
+
+      <div id="auth-config-warning" class="hidden" style="margin-bottom:14px; padding:11px 13px; border-radius:10px; background:var(--warning-soft); border:1px solid rgba(245,158,11,0.35); font-size:12.5px;">
+        <strong>Configuration Required:</strong> Set <code>firebase</code> and <code>workerApiUrl</code> in <code>LINKO_CONFIG</code> inside <code>admin.html</code>.
+      </div>
+
+      <div id="auth-alert" class="hidden" style="margin-bottom: 14px; padding: 11px 13px; border-radius: 10px; font-size: 13px;"></div>
+
+      <!-- Access Denied Panel (Shown when signed in with non-admin Firebase account) -->
+      <div id="access-denied-panel" class="hidden" style="display:grid; gap:12px;">
+        <div style="padding:14px; border-radius:12px; background:var(--danger-soft); border:1px solid rgba(239,68,68,0.3); font-size:13px;">
+          <strong style="display:block; color:var(--danger); margin-bottom:4px;">Server-Side Authorization Denied</strong>
+          <span id="access-denied-reason" class="text-secondary">Your account does not hold verified LINKO administrator privileges.</span>
+        </div>
+        <button type="button" id="retry-verify-btn" class="btn btn-primary btn-block">Re-Verify Admin Session</button>
+        <button type="button" id="denied-signout-btn" class="btn btn-secondary btn-block">Sign Out &amp; Switch Account</button>
+      </div>
+
+      <!-- Admin Login Form -->
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="admin-login-email">Admin Email</label>
+          <input class="input" type="email" id="admin-login-email" autocomplete="email" placeholder="admin@linko.app" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-login-password">
+            <span>Password</span>
+            <button type="button" id="admin-forgot-pw" class="text-muted" style="font-size:12px; text-decoration:underline;">Reset password</button>
+          </label>
+          <div class="input-wrap">
+            <input class="input" type="password" id="admin-login-password" autocomplete="current-password" placeholder="Enter password" required />
+            <button type="button" id="toggle-pw-btn" class="input-action" aria-label="Show password">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="admin-login-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 6px;">
+          Sign In to LINKO Admin
+        </button>
+
+        <div class="divider">or</div>
+
+        <button type="button" id="admin-google-btn" class="btn btn-secondary btn-block">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.6 0 3.1.6 4.2 1.7l3.1-3.1C17.4 1.8 14.9 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.3 0 10.6 0 13s.6 4.7 1.6 6.6l3.7-2.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+          </svg>
+          Verify with Google
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       3. LINKO ADMIN DASHBOARD SHELL
+       ======================================================================== -->
+  <div id="dashboard-shell" class="hidden">
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Admin navigation">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand-lockup js-nav-link" data-view="overview">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 48 48" fill="none">
+              <path d="M15 14v16a4 4 0 0 0 4 4h14" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32" cy="16" r="4.8" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="brand-wordmark">
+            <span class="brand-name">LINKO</span>
+            <span class="brand-tag-mini">Admin Panel</span>
+          </div>
+        </a>
+        <button type="button" id="sidebar-close-btn" class="icon-btn sidebar-close-btn" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Operations</span>
+        <button type="button" class="nav-item active" data-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Overview &amp; Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-view="builds">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>APK Build Queue</span>
+          <span id="nav-active-builds-badge" class="nav-badge hidden">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="users">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>User Management</span>
+        </button>
+        <button type="button" class="nav-item" data-view="projects">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Projects Directory</span>
+        </button>
+
+        <span class="nav-section-label">Revenue &amp; Support</span>
+        <button type="button" class="nav-item" data-view="billing">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Plans &amp; Payments</span>
+        </button>
+        <button type="button" class="nav-item" data-view="support">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Support Tickets</span>
+          <span id="nav-open-tickets-badge" class="nav-badge hidden">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Notifications</span>
+        </button>
+
+        <span class="nav-section-label">Platform &amp; Security</span>
+        <button type="button" class="nav-item" data-view="assets">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Appwrite Images</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Site &amp; Branding</span>
+        </button>
+        <button type="button" class="nav-item" data-view="roles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin Roles</span>
+        </button>
+        <button type="button" class="nav-item" data-view="logs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Activity Logs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="display:flex; align-items:center; gap:9px; padding:6px 4px;">
+          <span id="sidebar-admin-avatar" class="avatar">A</span>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-admin-name" class="text-truncate" style="font-weight:700; font-size:13px;">Admin</div>
+            <div id="sidebar-admin-role" class="text-muted text-truncate" style="font-size:11.5px;">Verified Role</div>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div style="min-width:0;">
+            <h2 id="topbar-title" class="page-title text-truncate">Overview &amp; Analytics</h2>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="topbar-role-badge" class="badge badge-success admin-role-pill">Server Verified</span>
+          <button type="button" id="global-refresh-btn" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container">
+        <!-- ==================================================================
+             VIEW 1: OVERVIEW & ANALYTICS
+             ================================================================== -->
+        <section id="view-overview" class="view-section active">
+          <div class="grid grid-4" style="margin-bottom: 18px;">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="text-muted" style="font-size:12.5px; font-weight:600;">Total Users</span>
+                <span class="kpi-icon" style="background:var(--primary-soft); color:var(--primary);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </span>
+              </div>
+              <div id="kpi-total-users" class="kpi-val"><span class="skeleton" style="display:inline-block; width:54px; height:28px;"></span></div>
+              <span id="kpi-active-users-sub" class="text-muted" style="font-size:12px;">— active accounts</span>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="text-muted" style="font-size:12.5px; font-weight:600;">Total Projects</span>
+                <span class="kpi-icon" style="background:var(--info-soft); color:var(--info);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </span>
+              </div>
+              <div id="kpi-total-projects" class="kpi-val"><span class="skeleton" style="display:inline-block; width:54px; height:28px;"></span></div>
+              <span class="text-muted" style="font-size:12px;">Android APK configurations</span>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="text-muted" style="font-size:12.5px; font-weight:600;">APK Builds</span>
+                <span class="kpi-icon" style="background:var(--accent-soft); color:var(--accent);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+              </div>
+              <div id="kpi-total-builds" class="kpi-val"><span class="skeleton" style="display:inline-block; width:54px; height:28px;"></span></div>
+              <span id="kpi-builds-sub" class="text-muted" style="font-size:12px;">— completed · — queued</span>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="text-muted" style="font-size:12.5px; font-weight:600;">Verified Revenue</span>
+                <span class="kpi-icon" style="background:var(--warning-soft); color:var(--warning);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+              </div>
+              <div id="kpi-revenue" class="kpi-val"><span class="skeleton" style="display:inline-block; width:74px; height:28px;"></span></div>
+              <span id="kpi-revenue-sub" class="text-muted" style="font-size:12px;">From completed payments</span>
+            </div>
+          </div>
+
+          <!-- Responsive Real-Data Charts -->
+          <div class="grid grid-2" style="margin-bottom: 18px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">APK Build Volume (Last 7 Days)</h3>
+                  <p class="card-subtitle">Computed live from Firestore build timestamps</p>
+                </div>
+                <span class="badge badge-primary">APK Only</span>
+              </div>
+              <div id="chart-builds-daily" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Build Outcomes &amp; APK Split</h3>
+                  <p class="card-subtitle">Completed, active, failed &amp; Debug vs Release breakdown</p>
+                </div>
+              </div>
+              <div id="chart-build-outcomes" class="chart-box"></div>
+            </div>
+          </div>
+
+          <!-- Recent Builds + Recent Admin Activity -->
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Latest APK Build Jobs</h3>
+                  <p class="card-subtitle">Real-time GitHub Actions &amp; Gradle status</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm js-nav-link" data-view="builds">Manage Queue</button>
+              </div>
+              <div id="overview-latest-builds"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent Admin Activity</h3>
+                  <p class="card-subtitle">Server-logged administrator operations</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm js-nav-link" data-view="logs">Full Audit Log</button>
+              </div>
+              <div id="overview-recent-logs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 2: APK BUILD QUEUE MANAGEMENT
+             ================================================================== -->
+        <section id="view-builds" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">APK Build Queue &amp; Job Monitor</h3>
+                <p class="card-subtitle">Inspect logs, sync GitHub Actions runs, cancel stalled jobs, or retry failed builds (APK only)</p>
+              </div>
+              <button type="button" id="sync-all-builds-btn" class="btn btn-secondary btn-sm">Sync Active Runners</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="builds-search" class="input" placeholder="Search app name, package ID, or user UID…" aria-label="Search builds" />
+              </div>
+              <div class="pill-tabs" id="builds-filter-tabs">
+                <button type="button" class="pill-tab active" data-filter="all">All</button>
+                <button type="button" class="pill-tab" data-filter="active">Active</button>
+                <button type="button" class="pill-tab" data-filter="completed">Completed</button>
+                <button type="button" class="pill-tab" data-filter="failed">Failed</button>
+                <button type="button" class="pill-tab" data-filter="debug">Debug APK</button>
+                <button type="button" class="pill-tab" data-filter="release">Release APK</button>
+              </div>
+            </div>
+
+            <div id="admin-builds-container"></div>
+            <div id="builds-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 3: USER MANAGEMENT
+             ================================================================== -->
+        <section id="view-users" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">User Management</h3>
+                <p class="card-subtitle">Activate/deactivate accounts and adjust subscription plans via Cloudflare Worker</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="users-search" class="input" placeholder="Search by name, email, or UID…" aria-label="Search users" />
+              </div>
+              <div class="pill-tabs" id="users-filter-tabs">
+                <button type="button" class="pill-tab active" data-filter="all">All Users</button>
+                <button type="button" class="pill-tab" data-filter="active">Active</button>
+                <button type="button" class="pill-tab" data-filter="disabled">Deactivated</button>
+                <button type="button" class="pill-tab" data-filter="paid">Paid Plans</button>
+              </div>
+            </div>
+
+            <div id="admin-users-container"></div>
+            <div id="users-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 4: PROJECTS DIRECTORY
+             ================================================================== -->
+        <section id="view-projects" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Projects Directory</h3>
+                <p class="card-subtitle">All HTML, ZIP, and Website URL Android APK projects across LINKO</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="projects-search" class="input" placeholder="Search app name, package ID, or owner…" aria-label="Search projects" />
+              </div>
+              <div class="pill-tabs" id="projects-filter-tabs">
+                <button type="button" class="pill-tab active" data-filter="all">All</button>
+                <button type="button" class="pill-tab" data-filter="html">HTML</button>
+                <button type="button" class="pill-tab" data-filter="zip">ZIP</button>
+                <button type="button" class="pill-tab" data-filter="url">URL</button>
+              </div>
+            </div>
+
+            <div id="admin-projects-container"></div>
+            <div id="projects-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 5: SUBSCRIPTION PLANS & PAYMENT MANAGEMENT
+             ================================================================== -->
+        <section id="view-billing" class="view-section">
+          <div class="card" style="margin-bottom: 18px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Subscription Plans Catalog</h3>
+                <p class="card-subtitle">Configure LINKO APK pricing tiers and monthly build quotas</p>
+              </div>
+              <button type="button" id="new-plan-btn" class="btn btn-primary btn-sm">+ Add Plan</button>
+            </div>
+            <div id="admin-plans-container"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Payments &amp; Subscriptions Ledger</h3>
+                <p class="card-subtitle">Review transactions, verify receipts, or issue status updates server-side</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="payments-search" class="input" placeholder="Search user UID, email, or transaction ID…" aria-label="Search payments" />
+              </div>
+              <div class="pill-tabs" id="payments-filter-tabs">
+                <button type="button" class="pill-tab active" data-filter="all">All</button>
+                <button type="button" class="pill-tab" data-filter="completed">Completed</button>
+                <button type="button" class="pill-tab" data-filter="pending">Pending</button>
+                <button type="button" class="pill-tab" data-filter="refunded">Refunded</button>
+              </div>
+            </div>
+
+            <div id="admin-payments-container"></div>
+            <div id="payments-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 6: SUPPORT TICKET MANAGEMENT
+             ================================================================== -->
+        <section id="view-support" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Support Ticket Queue</h3>
+                <p class="card-subtitle">Respond to users and manage APK build or billing support cases</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="tickets-search" class="input" placeholder="Search subject, user email, or category…" aria-label="Search support tickets" />
+              </div>
+              <div class="pill-tabs" id="tickets-filter-tabs">
+                <button type="button" class="pill-tab active" data-filter="all">All</button>
+                <button type="button" class="pill-tab" data-filter="open">Open</button>
+                <button type="button" class="pill-tab" data-filter="in_progress">In Progress</button>
+                <button type="button" class="pill-tab" data-filter="resolved">Resolved</button>
+              </div>
+            </div>
+
+            <div id="admin-tickets-container"></div>
+            <div id="tickets-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 7: NOTIFICATION MANAGEMENT
+             ================================================================== -->
+        <section id="view-notifications" class="view-section">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Send Platform Notification</h3>
+                  <p class="card-subtitle">Broadcast announcements or send targeted alerts via Worker API</p>
+                </div>
+              </div>
+              <form id="admin-notif-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="notif-target-type">Target Audience</label>
+                  <select class="select" id="notif-target-type">
+                    <option value="all">All Registered Users</option>
+                    <option value="paid">Paid Subscribers Only</option>
+                    <option value="free">Free Plan Users Only</option>
+                    <option value="user">Specific User UID</option>
+                  </select>
+                </div>
+                <div class="form-group hidden" id="notif-uid-group">
+                  <label class="form-label" for="notif-target-uid">User UID</label>
+                  <input class="input mono" type="text" id="notif-target-uid" placeholder="Firebase User UID" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="notif-title">Notification Title</label>
+                  <input class="input" type="text" id="notif-title" placeholder="e.g. LINKO Gradle 8.9 Update" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="notif-message">Message</label>
+                  <textarea class="textarea" id="notif-message" placeholder="Write the notification message…" required></textarea>
+                </div>
+                <button type="submit" id="notif-send-btn" class="btn btn-primary btn-block">Dispatch Notification</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent Dispatched Notifications</h3>
+                  <p class="card-subtitle">Latest alerts written to Firestore</p>
+                </div>
+              </div>
+              <div id="admin-notifs-history"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 8: APPWRITE STORAGE IMAGE MANAGEMENT
+             ================================================================== -->
+        <section id="view-assets" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Appwrite Storage Asset Manager</h3>
+                <p class="card-subtitle">Proxied securely through Cloudflare Workers — Appwrite API keys never reach the browser</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <label class="btn btn-primary btn-sm" for="admin-asset-upload" style="cursor:pointer;">+ Upload Branding Asset</label>
+                <input type="file" id="admin-asset-upload" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+                <button type="button" id="refresh-assets-btn" class="btn btn-secondary btn-sm">Refresh Bucket</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="assets-search" class="input" placeholder="Search filename or file ID…" aria-label="Search Appwrite assets" />
+              </div>
+              <span id="assets-stats-badge" class="badge badge-neutral">0 files</span>
+            </div>
+
+            <div id="admin-assets-container"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 9: WEBSITE & LINKO BRANDING SETTINGS
+             ================================================================== -->
+        <section id="view-settings" class="view-section">
+          <form id="admin-settings-form" class="grid grid-2" novalidate>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">LINKO Branding Settings</h3>
+                  <p class="card-subtitle">Manage platform identity displayed across LINKO</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ws-brand-name">Platform Name</label>
+                <input class="input" type="text" id="ws-brand-name" value="LINKO" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ws-tagline">Platform Tagline</label>
+                <input class="input" type="text" id="ws-tagline" value="Build Your Android App, Simply." required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ws-support-email">Support Email</label>
+                <input class="input" type="email" id="ws-support-email" placeholder="support@linko.app" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ws-announcement">Dashboard Notice Banner (Optional)</label>
+                <input class="input" type="text" id="ws-announcement" placeholder="Leave empty to hide notice banner" />
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Platform &amp; APK Engine Controls</h3>
+                  <p class="card-subtitle">Global runtime toggles enforced by Cloudflare Workers</p>
+                </div>
+              </div>
+
+              <div style="display:grid; gap:10px; margin-bottom:14px;">
+                <label class="switch-row">
+                  <span>
+                    <strong style="display:block; font-size:13px;">Maintenance Mode</strong>
+                    <span class="text-muted" style="font-size:11.5px;">Temporarily pause new APK build dispatches</span>
+                  </span>
+                  <span class="toggle"><input type="checkbox" id="ws-maintenance" /><span class="toggle-track"></span></span>
+                </label>
+
+                <label class="switch-row">
+                  <span>
+                    <strong style="display:block; font-size:13px;">Allow User Signups</strong>
+                    <span class="text-muted" style="font-size:11.5px;">Enable new Firebase registrations</span>
+                  </span>
+                  <span class="toggle"><input type="checkbox" id="ws-signups" checked /><span class="toggle-track"></span></span>
+                </label>
+
+                <label class="switch-row">
+                  <span>
+                    <strong style="display:block; font-size:13px;">Release APK Signing Enabled</strong>
+                    <span class="text-muted" style="font-size:11.5px;">Allow signed Release APK builds (APK only)</span>
+                  </span>
+                  <span class="toggle"><input type="checkbox" id="ws-release-apk" checked /><span class="toggle-track"></span></span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ws-free-quota">Free Plan Monthly APK Limit</label>
+                <input class="input mono" type="number" id="ws-free-quota" min="0" value="5" />
+              </div>
+
+              <button type="submit" id="ws-save-btn" class="btn btn-primary btn-block" style="margin-top:8px;">Save Website Settings</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 10: ADMIN ROLES & PERMISSIONS
+             ================================================================== -->
+        <section id="view-roles" class="view-section">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Grant / Update Admin Role</h3>
+                  <p class="card-subtitle">Strictly validated server-side by Super Admin privileges</p>
+                </div>
+              </div>
+              <form id="admin-role-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="role-target-email">User Email or Firebase UID</label>
+                  <input class="input" type="text" id="role-target-email" placeholder="staff@linko.app or UID" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="role-level">Role Level</label>
+                  <select class="select" id="role-level">
+                    <option value="moderator">Moderator (Support &amp; Queue)</option>
+                    <option value="admin">Admin (Full Operations)</option>
+                    <option value="super_admin">Super Admin (Includes Roles &amp; Billing)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <span class="form-label">Granular Permissions</span>
+                  <div class="perm-grid">
+                    <label class="perm-item"><input type="checkbox" class="js-role-perm" value="manage_builds" checked /> <span>Manage Builds</span></label>
+                    <label class="perm-item"><input type="checkbox" class="js-role-perm" value="manage_users" checked /> <span>Manage Users</span></label>
+                    <label class="perm-item"><input type="checkbox" class="js-role-perm" value="manage_support" checked /> <span>Manage Support</span></label>
+                    <label class="perm-item"><input type="checkbox" class="js-role-perm" value="manage_billing" /> <span>Manage Billing</span></label>
+                    <label class="perm-item"><input type="checkbox" class="js-role-perm" value="manage_assets" /> <span>Manage Assets</span></label>
+                    <label class="perm-item"><input type="checkbox" class="js-role-perm" value="manage_settings" /> <span>Site Settings</span></label>
+                  </div>
+                </div>
+                <button type="submit" id="role-save-btn" class="btn btn-primary btn-block">Save Admin Role</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Active LINKO Administrators</h3>
+                  <p class="card-subtitle">Verified server-side role assignments</p>
+                </div>
+              </div>
+              <div id="admin-roles-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 11: ADMIN ACTIVITY LOGS
+             ================================================================== -->
+        <section id="view-logs" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Admin Activity Audit Logs</h3>
+                <p class="card-subtitle">Immutable trail of administrative actions recorded by Cloudflare Workers</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="logs-search" class="input" placeholder="Search admin email, action, or target ID…" aria-label="Search audit logs" />
+              </div>
+            </div>
+
+            <div id="admin-logs-container"></div>
+            <div id="logs-pagination"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div><strong style="color:var(--text-main);">LINKO Admin</strong> — Build Your Android App, Simply.</div>
+        <div>APK Only · Server-Verified Security · © <span class="js-year"></span></div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. MODALS (BUILD DETAIL, USER EDIT, PLAN EDITOR, SUPPORT REPLY, CONFIRM)
+       ======================================================================== -->
+  <!-- Build Logs Modal -->
+  <div id="build-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <h3 id="bm-title" class="text-truncate" style="font-size:16px;">Build Job Details</h3>
+          <div id="bm-sub" class="mono text-muted text-truncate" style="font-size:12px;">—</div>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" data-modal="build-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" style="display:grid; gap:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="bm-status-host"></span>
+          <span id="bm-progress-txt" class="mono" style="font-weight:700;">0%</span>
+        </div>
+        <div class="progress-bar"><div id="bm-progress-bar" class="progress-fill" style="width:0%;"></div></div>
+        <div id="bm-error-box" class="hidden" style="padding:11px; border-radius:10px; background:var(--danger-soft); color:var(--danger); font-size:13px;"></div>
+        <div style="display:grid; gap:6px; font-size:12.5px; padding:12px; border-radius:10px; background:var(--bg-input); border:1px solid var(--border);">
+          <div><strong>Owner UID:</strong> <span id="bm-uid" class="mono">—</span></div>
+          <div><strong>Source:</strong> <span id="bm-source">—</span></div>
+          <div><strong>GitHub Run ID:</strong> <span id="bm-runid" class="mono">—</span></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:12.5px;">Backend Build Logs</strong>
+            <button type="button" id="bm-sync-btn" class="btn btn-ghost btn-sm">Sync from GitHub Actions</button>
+          </div>
+          <pre id="bm-logs" class="log-terminal">No logs available yet.</pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="bm-cancel-btn" class="btn btn-danger btn-sm hidden">Cancel Job</button>
+        <button type="button" id="bm-retry-btn" class="btn btn-secondary btn-sm hidden">Retry Build</button>
+        <a id="bm-download-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hidden">Download APK</a>
+        <button type="button" class="btn btn-secondary btn-sm js-close-modal" data-modal="build-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Manage Modal -->
+  <div id="user-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="um-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="um-title" style="font-size:16px;">Manage User Account</h3>
+        <button type="button" class="icon-btn js-close-modal" data-modal="user-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="user-manage-form" novalidate>
+        <div class="modal-body" style="display:grid; gap:12px;">
+          <input type="hidden" id="um-uid" />
+          <div style="font-size:13px;">
+            <strong id="um-name">—</strong>
+            <div id="um-email" class="text-muted"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="um-status">Account Status</label>
+            <select class="select" id="um-status">
+              <option value="active">Active</option>
+              <option value="disabled">Deactivated / Suspended</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="um-plan">Subscription Plan</label>
+            <select class="select" id="um-plan">
+              <option value="free">Free</option>
+              <option value="pro">Pro Builder</option>
+              <option value="studio">Studio Team</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="um-limit">Monthly APK Build Limit</label>
+            <input class="input mono" type="number" id="um-limit" min="0" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary js-close-modal" data-modal="user-modal">Cancel</button>
+          <button type="submit" id="um-save-btn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Plan Editor Modal -->
+  <div id="plan-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="pm-title" style="font-size:16px;">Subscription Plan</h3>
+        <button type="button" class="icon-btn js-close-modal" data-modal="plan-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="plan-editor-form" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="pm-id" />
+          <div class="form-group">
+            <label class="form-label" for="pm-name">Plan Name</label>
+            <input class="input" type="text" id="pm-name" placeholder="Pro Builder" required />
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="pm-price">Monthly Price (USD)</label>
+              <input class="input mono" type="number" id="pm-price" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pm-limit">APK Builds / Month</label>
+              <input class="input mono" type="number" id="pm-limit" min="1" required />
+            </div>
+          </div>
+          <label class="switch-row" style="margin-top:8px;">
+            <span style="font-size:13px; font-weight:600;">Allow Signed Release APK</span>
+            <span class="toggle"><input type="checkbox" id="pm-release" checked /><span class="toggle-track"></span></span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary js-close-modal" data-modal="plan-modal">Cancel</button>
+          <button type="submit" id="pm-save-btn" class="btn btn-primary">Save Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Support Reply Modal -->
+  <div id="ticket-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="tm-title" class="text-truncate" style="font-size:16px;">Support Ticket</h3>
+        <button type="button" class="icon-btn js-close-modal" data-modal="ticket-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="ticket-reply-form" novalidate>
+        <div class="modal-body" style="display:grid; gap:12px;">
+          <input type="hidden" id="tm-id" />
+          <div style="padding:12px; border-radius:10px; background:var(--bg-input); border:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong id="tm-user">—</strong>
+              <span id="tm-meta" class="text-muted" style="font-size:12px;">—</span>
+            </div>
+            <p id="tm-message" class="text-secondary" style="font-size:13px; white-space:pre-wrap;"></p>
+            <div id="tm-attachment-wrap" class="hidden" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tm-status">Ticket Status</label>
+            <select class="select" id="tm-status">
+              <option value="open">Open</option>
+              <option value="in_progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tm-reply">Official LINKO Support Reply</label>
+            <textarea class="textarea" id="tm-reply" placeholder="Write a helpful engineering reply…" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary js-close-modal" data-modal="ticket-modal">Cancel</button>
+          <button type="submit" id="tm-save-btn" class="btn btn-primary">Send Reply &amp; Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="cm-title" style="font-size:16px;">Confirm Action</h3>
+        <button type="button" class="icon-btn js-close-modal" data-modal="confirm-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="cm-message" class="text-secondary"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary js-close-modal" data-modal="confirm-modal">Cancel</button>
+        <button type="button" id="cm-ok-btn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ========================================================================
+       5. ADMIN APPLICATION SCRIPT
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      sendPasswordResetEmail,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      query,
+      orderBy,
+      limit,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
+
+    /* ------------------------------------------------------------------------
+       LINKO ADMIN DEPLOYMENT CONFIG
+       Never embed Appwrite API Keys, GitHub Tokens, or Keystore Passwords here.
+       ------------------------------------------------------------------------ */
+    const LINKO_CONFIG = window.LINKO_CONFIG || {
+      firebase: {
+        apiKey: '',
+        authDomain: '',
+        projectId: '',
+        storageBucket: '',
+        messagingSenderId: '',
+        appId: ''
+      },
+      workerApiUrl: '' // e.g. 'https://api.linko.app'
+    };
+
+    const PAGE_SIZE = 10;
+    const ACTIVE_STATUSES = new Set(['queued', 'dispatching', 'preparing', 'building', 'compiling', 'signing', 'running']);
+
+    const VIEW_TITLES = {
+      overview: 'Overview & Analytics',
+      builds: 'APK Build Queue',
+      users: 'User Management',
+      projects: 'Projects Directory',
+      billing: 'Plans & Payments',
+      support: 'Support Tickets',
+      notifications: 'Notifications',
+      assets: 'Appwrite Storage Images',
+      settings: 'Site & Branding Settings',
+      roles: 'Admin Roles & Permissions',
+      logs: 'Admin Activity Logs'
+    };
+
+    const state = {
+      user: null,
+      adminSession: null, // Verified strictly from Cloudflare Worker /api/admin/session
+      users: [],
+      projects: [],
+      builds: [],
+      plans: [],
+      payments: [],
+      tickets: [],
+      notifications: [],
+      roles: [],
+      auditLogs: [],
+      assets: [],
+      loaded: {
+        users: false,
+        projects: false,
+        builds: false,
+        plans: false,
+        payments: false,
+        tickets: false,
+        notifications: false,
+        roles: false,
+        auditLogs: false,
+        assets: false
+      },
+      filters: {
+        builds: { search: '', status: 'all', page: 1 },
+        users: { search: '', status: 'all', page: 1 },
+        projects: { search: '', source: 'all', page: 1 },
+        payments: { search: '', status: 'all', page: 1 },
+        tickets: { search: '', status: 'all', page: 1 },
+        assets: { search: '' },
+        logs: { search: '', page: 1 }
+      },
+      activeBuildId: null,
+      unsubscribers: [],
+      inFlight: {},
+      theme: localStorage.getItem('linko_admin_theme') || 'dark'
+    };
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+
+    const $ = (id) => document.getElementById(id);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    function isFirebaseConfigured() {
+      const fb = LINKO_CONFIG.firebase || {};
+      return Boolean(fb.apiKey && fb.projectId && fb.authDomain);
+    }
+
+    function isWorkerConfigured() {
+      return Boolean(LINKO_CONFIG.workerApiUrl && /^https?:\/\//i.test(LINKO_CONFIG.workerApiUrl));
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      try {
+        const parsed = new URL(url.trim(), window.location.origin);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+      } catch {
+        return '';
+      }
+      return '';
+    }
+
+    function toDateObj(ts) {
+      if (!ts) return null;
+      if (typeof ts.toDate === 'function') return ts.toDate();
+      if (ts.seconds) return new Date(ts.seconds * 1000);
+      const d = new Date(ts);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function formatDate(ts) {
+      const d = toDateObj(ts);
+      return d ? d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
+    }
+
+    function formatDateTime(ts) {
+      const d = toDateObj(ts);
+      return d ? d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || Number.isNaN(bytes)) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      return `${(bytes / (1024 ** i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function debounce(fn, delay = 280) {
+      let t = null;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn(...args), delay);
+      };
+    }
+
+    function showToast(message, type = 'info', title = '') {
+      const box = $('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast toast-${type}`;
+      const label = title || (type === 'success' ? 'Success' : type === 'error' ? 'Error' : type === 'warning' ? 'Warning' : 'LINKO Admin');
+      el.innerHTML = `
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:13px;">${escapeHtml(label)}</div>
+          <div class="text-secondary" style="font-size:12.5px; margin-top:2px; word-break:break-word;">${escapeHtml(message)}</div>
+        </div>
+        <button type="button" aria-label="Dismiss" style="color:var(--text-muted); padding:2px;">✕</button>
+      `;
+      el.querySelector('button').addEventListener('click', () => el.remove());
+      box.appendChild(el);
+      setTimeout(() => { if (el.isConnected) el.remove(); }, 4600);
+    }
+
+    function setBtnLoading(btn, loading, text = 'Working…') {
+      if (!btn) return;
+      if (loading) {
+        if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<span class="loader-spinner" style="width:15px; height:15px; border-width:2px;"></span><span>${escapeHtml(text)}</span>`;
+      } else {
+        btn.disabled = false;
+        if (btn.dataset.origHtml) {
+          btn.innerHTML = btn.dataset.origHtml;
+          delete btn.dataset.origHtml;
+        }
+      }
+    }
+
+    function statusBadgeHtml(status) {
+      const s = String(status || 'queued').toLowerCase();
+      if (['completed', 'active', 'resolved', 'paid', 'succeeded'].includes(s)) {
+        return `<span class="badge badge-success">${escapeHtml(s.charAt(0).toUpperCase() + s.slice(1))}</span>`;
+      }
+      if (['failed', 'error', 'disabled', 'cancelled', 'refunded', 'urgent'].includes(s)) {
+        return `<span class="badge badge-danger">${escapeHtml(s.charAt(0).toUpperCase() + s.slice(1))}</span>`;
+      }
+      if (ACTIVE_STATUSES.has(s) || s === 'in_progress') {
+        return `<span class="badge badge-info"><span class="dot-pulse"></span>${escapeHtml(s.replace('_', ' '))}</span>`;
+      }
+      return `<span class="badge badge-warning">${escapeHtml(s.replace('_', ' '))}</span>`;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      localStorage.setItem('linko_admin_theme', state.theme);
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', state.theme === 'light' ? '#f3f6fb' : '#080c16');
+    }
+
+    /* ------------------------------------------------------------------------
+       CLOUDFLARE WORKER API CLIENT (STRICT FIREBASE TOKEN AUTH)
+       ------------------------------------------------------------------------ */
+    async function callAdminApi(path, { method = 'GET', body = null, isFormData = false } = {}) {
+      if (!isWorkerConfigured()) {
+        throw new Error('LINKO Worker API URL is not configured.');
+      }
+      if (!state.user) {
+        throw new Error('Admin authentication required.');
+      }
+      const token = await state.user.getIdToken(true);
+      const base = LINKO_CONFIG.workerApiUrl.replace(/\/+$/, '');
+      const headers = { Authorization: `Bearer ${token}` };
+      if (!isFormData && body !== null) {
+        headers['Content-Type'] = 'application/json';
+      }
+      const res = await fetch(`${base}${path}`, {
+        method,
+        headers,
+        body: isFormData ? body : body !== null ? JSON.stringify(body) : undefined
+      });
+      const ct = res.headers.get('content-type') || '';
+      const payload = ct.includes('application/json') ? await res.json() : await res.text();
+      if (!res.ok) {
+        const msg = (payload && (payload.error || payload.message)) || `Request failed (${res.status})`;
+        throw new Error(msg);
+      }
+      return payload;
+    }
+
+    /* ------------------------------------------------------------------------
+       SERVER-SIDE ADMIN SESSION VERIFICATION
+       Never trusts frontend-only role checks.
+       ------------------------------------------------------------------------ */
+    async function verifyAdminSessionServerSide() {
+      if (!isWorkerConfigured()) {
+        throw new Error('Cloudflare Worker endpoint (workerApiUrl) is required for server-side admin verification.');
+      }
+      const res = await callAdminApi('/api/admin/session');
+      if (!res || res.authorized !== true || !res.role) {
+        throw new Error(res?.message || 'Account is not authorized as a LINKO administrator.');
+      }
+      state.adminSession = res;
+      return res;
+    }
+
+    function hasPermission(perm) {
+      if (!state.adminSession) return false;
+      if (state.adminSession.role === 'super_admin') return true;
+      return Array.isArray(state.adminSession.permissions) && state.adminSession.permissions.includes(perm);
+    }
+
+    /* ------------------------------------------------------------------------
+       NAVIGATION, DRAWER & MODALS
+       ------------------------------------------------------------------------ */
+    function openDrawer(open) {
+      $('sidebar').classList.toggle('open', open);
+      $('drawer-backdrop').classList.toggle('open', open);
+    }
+
+    function switchView(view) {
+      if (!VIEW_TITLES[view]) view = 'overview';
+      $$('.view-section').forEach((s) => s.classList.toggle('active', s.id === `view-${view}`));
+      $$('.sidebar-nav .nav-item').forEach((n) => n.classList.toggle('active', n.dataset.view === view));
+      $('topbar-title').textContent = VIEW_TITLES[view];
+      openDrawer(false);
+      if (window.location.hash !== `#${view}`) history.replaceState(null, '', `#${view}`);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
+      if (view === 'assets' && !state.loaded.assets) {
+        loadAppwriteAssets();
+      }
+    }
+
+    function openModal(id) { $(id)?.classList.add('open'); }
+    function closeModal(id) {
+      $(id)?.classList.remove('open');
+      if (id === 'build-modal') state.activeBuildId = null;
+    }
+
+    function askConfirm({ title, message, okText = 'Confirm', onConfirm }) {
+      $('cm-title').textContent = title;
+      $('cm-message').textContent = message;
+      const btn = $('cm-ok-btn');
+      const fresh = btn.cloneNode(true);
+      fresh.textContent = okText;
+      btn.replaceWith(fresh);
+      fresh.addEventListener('click', async () => {
+        closeModal('confirm-modal');
+        await onConfirm();
+      });
+      openModal('confirm-modal');
+    }
+
+    function paginate(items, page) {
+      const total = items.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      const current = Math.min(Math.max(1, page), totalPages);
+      const start = (current - 1) * PAGE_SIZE;
+      return {
+        slice: items.slice(start, start + PAGE_SIZE),
+        current,
+        totalPages,
+        total
+      };
+    }
+
+    function renderPagination(containerId, { current, totalPages, total }, onPage) {
+      const el = $(containerId);
+      if (total <= PAGE_SIZE) {
+        el.innerHTML = '';
+        return;
+      }
+      el.innerHTML = `
+        <div class="pagination">
+          <span>Showing page <strong>${current}</strong> of <strong>${totalPages}</strong> (${total} records)</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm js-pg-prev" ${current <= 1 ? 'disabled' : ''}>Previous</button>
+            <button type="button" class="btn btn-secondary btn-sm js-pg-next" ${current >= totalPages ? 'disabled' : ''}>Next</button>
+          </div>
+        </div>
+      `;
+      el.querySelector('.js-pg-prev')?.addEventListener('click', () => onPage(current - 1));
+      el.querySelector('.js-pg-next')?.addEventListener('click', () => onPage(current + 1));
+    }
+
+    function renderSkeletonRows(n = 4) {
+      return Array.from({ length: n }).map(() => `
+        <div style="display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--border);">
+          <div style="flex:1;"><div class="skeleton" style="width:45%; height:15px; margin-bottom:7px;"></div><div class="skeleton" style="width:28%; height:12px;"></div></div>
+          <div class="skeleton" style="width:82px; height:28px; border-radius:999px;"></div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       FIRESTORE SUBSCRIPTIONS (ONLY AFTER SERVER-SIDE ADMIN VERIFICATION)
+       ------------------------------------------------------------------------ */
+    function cleanupListeners() {
+      state.unsubscribers.forEach((u) => { try { u(); } catch {} });
+      state.unsubscribers = [];
+    }
+
+    function subscribeAdminFirestore() {
+      cleanupListeners();
+
+      const bindQuery = (colName, orderField, stateKey, onUpdate, maxDocs = 200) => {
+        const q = query(collection(db, colName), orderBy(orderField, 'desc'), limit(maxDocs));
+        state.unsubscribers.push(
+          onSnapshot(q, (snap) => {
+            state[stateKey] = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            state.loaded[stateKey] = true;
+            onUpdate();
+          }, (err) => {
+            console.warn(`Firestore ${colName} listener:`, err.message);
+            state.loaded[stateKey] = true;
+            onUpdate();
+          })
+        );
+      };
+
+      bindQuery('users', 'createdAt', 'users', () => { renderOverviewStats(); renderUsersTable(); });
+      bindQuery('projects', 'createdAt', 'projects', () => { renderOverviewStats(); renderProjectsTable(); });
+      bindQuery('builds', 'createdAt', 'builds', () => {
+        renderOverviewStats();
+        renderOverviewCharts();
+        renderBuildsTable();
+        if (state.activeBuildId) {
+          const b = state.builds.find((x) => x.id === state.activeBuildId);
+          if (b) populateBuildModal(b);
+        }
+      });
+      bindQuery('plans', 'price', 'plans', renderPlansList, 30);
+      bindQuery('payments', 'createdAt', 'payments', () => { renderOverviewStats(); renderPaymentsTable(); });
+      bindQuery('supportTickets', 'createdAt', 'tickets', renderTicketsTable);
+      bindQuery('notifications', 'createdAt', 'notifications', renderAdminNotifsHistory, 50);
+      bindQuery('adminRoles', 'updatedAt', 'roles', renderRolesList, 50);
+      bindQuery('adminLogs', 'createdAt', 'auditLogs', () => { renderOverviewRecentLogs(); renderAuditLogsTable(); }, 150);
+
+      // Platform Settings Document
+      state.unsubscribers.push(
+        onSnapshot(doc(db, 'settings', 'platform'), (snap) => {
+          if (snap.exists()) populateSettingsForm(snap.data());
+        }, () => {})
+      );
+    }
+
+    /* ------------------------------------------------------------------------
+       OVERVIEW STATS & LIGHTWEIGHT SVG CHARTS (REAL DATA ONLY)
+       ------------------------------------------------------------------------ */
+    function renderOverviewStats() {
+      if (state.loaded.users) {
+        const activeUsers = state.users.filter((u) => (u.accountStatus || u.status || 'active') === 'active').length;
+        $('kpi-total-users').textContent = String(state.users.length);
+        $('kpi-active-users-sub').textContent = `${activeUsers} active accounts`;
+      }
+      if (state.loaded.projects) {
+        $('kpi-total-projects').textContent = String(state.projects.length);
+      }
+      if (state.loaded.builds) {
+        const completed = state.builds.filter((b) => String(b.status).toLowerCase() === 'completed').length;
+        const active = state.builds.filter((b) => ACTIVE_STATUSES.has(String(b.status).toLowerCase())).length;
+        $('kpi-total-builds').textContent = String(state.builds.length);
+        $('kpi-builds-sub').textContent = `${completed} completed · ${active} active`;
+        const navBadge = $('nav-active-builds-badge');
+        navBadge.textContent = String(active);
+        navBadge.classList.toggle('hidden', active === 0);
+      }
+      if (state.loaded.payments) {
+        const totalRev = state.payments
+          .filter((p) => ['completed', 'paid', 'succeeded'].includes(String(p.status).toLowerCase()))
+          .reduce((acc, p) => acc + Number(p.amount || 0), 0);
+        $('kpi-revenue').textContent = `$${totalRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      // Overview latest builds snippet
+      const latestBox = $('overview-latest-builds');
+      if (!state.loaded.builds) {
+        latestBox.innerHTML = renderSkeletonRows(3);
+      } else if (state.builds.length === 0) {
+        latestBox.innerHTML = `<div class="empty-state"><span class="text-muted">No APK builds recorded yet.</span></div>`;
+      } else {
+        latestBox.innerHTML = state.builds.slice(0, 5).map((b) => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
+            <div style="min-width:0;">
+              <div class="text-truncate" style="font-weight:700; font-size:13.5px;">${escapeHtml(b.appName || 'Untitled App')}</div>
+              <div class="mono text-muted text-truncate" style="font-size:11.5px;">${escapeHtml(b.packageId || '—')} · ${escapeHtml((b.buildType || 'debug').toUpperCase())} APK</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              ${statusBadgeHtml(b.status)}
+              <button type="button" class="btn btn-secondary btn-sm js-open-build" data-id="${escapeHtml(b.id)}">Logs</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderOverviewCharts() {
+      // Chart 1: 7-Day Daily APK Builds Bar Chart (Pure Responsive SVG)
+      const dailyHost = $('chart-builds-daily');
+      if (!state.loaded.builds) {
+        dailyHost.innerHTML = `<div class="skeleton" style="width:100%; height:180px;"></div>`;
+      } else {
+        const days = [];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today);
+          d.setDate(today.getDate() - i);
+          days.push({
+            key: d.toISOString().slice(0, 10),
+            label: d.toLocaleDateString(undefined, { weekday: 'short' }),
+            count: 0
+          });
+        }
+        const dayMap = new Map(days.map((d) => [d.key, d]));
+        for (const b of state.builds) {
+          const dt = toDateObj(b.createdAt);
+          if (dt) {
+            const key = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).toISOString().slice(0, 10);
+            if (dayMap.has(key)) dayMap.get(key).count += 1;
+          }
+        }
+        const maxVal = Math.max(1, ...days.map((d) => d.count));
+        const barW = 28;
+        const gap = 22;
+        const chartW = days.length * (barW + gap) + 20;
+        const chartH = 150;
+
+        dailyHost.innerHTML = `
+          <svg viewBox="0 0 ${chartW} ${chartH + 28}" style="width:100%; height:auto; max-height:200px;" role="img" aria-label="APK builds over last 7 days">
+            <defs>
+              <linearGradient id="linkoBarGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            ${days.map((d, idx) => {
+              const x = 14 + idx * (barW + gap);
+              const h = Math.max(4, Math.round((d.count / maxVal) * (chartH - 28)));
+              const y = chartH - h;
+              return `
+                <g>
+                  <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="url(#linkoBarGrad)" opacity="${d.count ? 1 : 0.28}" />
+                  <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${d.count}</text>
+                  <text x="${x + barW / 2}" y="${chartH + 18}" text-anchor="middle" fill="var(--text-muted)" font-size="11">${escapeHtml(d.label)}</text>
+                </g>
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      // Chart 2: Outcome & Build Type Breakdown
+      const outHost = $('chart-build-outcomes');
+      if (!state.loaded.builds) {
+        outHost.innerHTML = `<div class="skeleton" style="width:100%; height:180px;"></div>`;
+      } else {
+        const total = state.builds.length || 0;
+        const completed = state.builds.filter((b) => String(b.status).toLowerCase() === 'completed').length;
+        const active = state.builds.filter((b) => ACTIVE_STATUSES.has(String(b.status).toLowerCase())).length;
+        const failed = state.builds.filter((b) => String(b.status).toLowerCase() === 'failed').length;
+        const debugCount = state.builds.filter((b) => (b.buildType || 'debug') === 'debug').length;
+        const releaseCount = state.builds.filter((b) => b.buildType === 'release').length;
+
+        const barRow = (label, count, color) => {
+          const pct = total ? Math.round((count / total) * 100) : 0;
+          return `
+            <div style="display:grid; gap:5px;">
+              <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                <span>${escapeHtml(label)}</span>
+                <span class="mono"><strong>${count}</strong> (${pct}%)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%; background:${color};"></div></div>
+            </div>
+          `;
+        };
+
+        outHost.innerHTML = `
+          <div style="display:grid; gap:12px;">
+            ${barRow('Completed APKs', completed, 'var(--accent)')}
+            ${barRow('Active / Compiling', active, 'var(--info)')}
+            ${barRow('Failed Builds', failed, 'var(--danger)')}
+            <div style="padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px;">
+              <span>Debug APK: <strong class="mono">${debugCount}</strong></span>
+              <span>Release APK (Signed): <strong class="mono">${releaseCount}</strong></span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderOverviewRecentLogs() {
+      const box = $('overview-recent-logs');
+      if (!state.loaded.auditLogs) {
+        box.innerHTML = renderSkeletonRows(3);
+        return;
+      }
+      if (state.auditLogs.length === 0) {
+        box.innerHTML = `<div class="empty-state"><span class="text-muted">No admin audit logs recorded yet.</span></div>`;
+        return;
+      }
+      box.innerHTML = state.auditLogs.slice(0, 5).map((log) => `
+        <div style="padding:10px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-weight:600; font-size:13px;">${escapeHtml(log.action || 'Admin action')}</div>
+            <div class="text-muted text-truncate" style="font-size:12px;">By ${escapeHtml(log.adminEmail || log.adminUid || 'Admin')}</div>
+          </div>
+          <span class="text-muted" style="font-size:11.5px; white-space:nowrap;">${escapeHtml(formatDateTime(log.createdAt))}</span>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       BUILDS QUEUE TABLE & MODAL
+       ------------------------------------------------------------------------ */
+    function renderBuildsTable() {
+      const box = $('admin-builds-container');
+      if (!state.loaded.builds) {
+        box.innerHTML = renderSkeletonRows(5);
+        return;
+      }
+      const { search, status, page } = state.filters.builds;
+      const q = search.trim().toLowerCase();
+
+      const filtered = state.builds.filter((b) => {
+        const s = String(b.status || '').toLowerCase();
+        const t = String(b.buildType || 'debug').toLowerCase();
+        if (q) {
+          const hit = [b.appName, b.packageId, b.userId, b.id].some((v) => String(v || '').toLowerCase().includes(q));
+          if (!hit) return false;
+        }
+        if (status === 'active' && !ACTIVE_STATUSES.has(s)) return false;
+        if (status === 'completed' && s !== 'completed') return false;
+        if (status === 'failed' && s !== 'failed') return false;
+        if (status === 'debug' && t !== 'debug') return false;
+        if (status === 'release' && t !== 'release') return false;
+        return true;
+      });
+
+      const pg = paginate(filtered, page);
+      state.filters.builds.page = pg.current;
+
+      if (pg.slice.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No APK builds match your filter</strong></div>`;
+        $('builds-pagination').innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table table-mobile-cards">
+            <thead>
+              <tr>
+                <th>App / Package</th>
+                <th>Owner UID</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Created</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pg.slice.map((b) => {
+                const pct = Number(b.progress ?? (String(b.status).toLowerCase() === 'completed' ? 100 : 10));
+                const sLower = String(b.status || '').toLowerCase();
+                return `
+                  <tr>
+                    <td data-label="App">
+                      <div style="font-weight:700;">${escapeHtml(b.appName || 'Untitled')}</div>
+                      <div class="mono text-muted" style="font-size:11.5px;">${escapeHtml(b.packageId || '—')}</div>
+                    </td>
+                    <td data-label="Owner" class="mono text-muted" style="font-size:11.5px;">${escapeHtml((b.userId || '').slice(0, 12))}…</td>
+                    <td data-label="Type"><span class="badge badge-neutral">${escapeHtml((b.buildType || 'debug').toUpperCase())} APK</span></td>
+                    <td data-label="Status">${statusBadgeHtml(b.status)}</td>
+                    <td data-label="Progress" class="mono">${pct}%</td>
+                    <td data-label="Created" class="text-muted">${escapeHtml(formatDateTime(b.createdAt))}</td>
+                    <td data-label="Actions" style="text-align:right;">
+                      <div style="display:inline-flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                        <button type="button" class="btn btn-secondary btn-sm js-open-build" data-id="${escapeHtml(b.id)}">Logs</button>
+                        ${ACTIVE_STATUSES.has(sLower)
+                          ? `<button type="button" class="btn btn-danger btn-sm js-cancel-build" data-id="${escapeHtml(b.id)}">Cancel</button>`
+                          : ''}
+                        ${sLower === 'failed'
+                          ? `<button type="button" class="btn btn-primary btn-sm js-retry-build" data-id="${escapeHtml(b.id)}">Retry</button>`
+                          : ''}
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderPagination('builds-pagination', pg, (nextPage) => {
+        state.filters.builds.page = nextPage;
+        renderBuildsTable();
+      });
+    }
+
+    function populateBuildModal(b) {
+      state.activeBuildId = b.id;
+      const sLower = String(b.status || 'queued').toLowerCase();
+      const pct = Number(b.progress ?? (sLower === 'completed' ? 100 : 10));
+      $('bm-title').textContent = `${b.appName || 'App'} (${(b.buildType || 'debug').toUpperCase()} APK)`;
+      $('bm-sub').textContent = `${b.packageId || '—'} · Build ${b.id}`;
+      $('bm-status-host').innerHTML = statusBadgeHtml(b.status);
+      $('bm-progress-txt').textContent = `${pct}%`;
+      $('bm-progress-bar').style.width = `${pct}%`;
+      $('bm-uid').textContent = b.userId || '—';
+      $('bm-source').textContent = `${String(b.sourceType || 'html').toUpperCase()}${b.websiteUrl ? ` (${b.websiteUrl})` : ''}`;
+      $('bm-runid').textContent = b.githubRunId || 'Pending dispatch';
+      $('bm-logs').textContent = Array.isArray(b.logs) ? b.logs.join('\n') : (b.logs || b.logOutput || 'Waiting for real GitHub Actions output…');
+
+      const errBox = $('bm-error-box');
+      if (b.errorMessage) {
+        errBox.textContent = b.errorMessage;
+        errBox.classList.remove('hidden');
+      } else {
+        errBox.classList.add('hidden');
+      }
+
+      $('bm-cancel-btn').classList.toggle('hidden', !ACTIVE_STATUSES.has(sLower));
+      $('bm-retry-btn').classList.toggle('hidden', sLower !== 'failed');
+
+      const apkUrl = sanitizeUrl(b.apkDownloadUrl || b.downloadUrl || '');
+      const dlBtn = $('bm-download-btn');
+      if (sLower === 'completed' && apkUrl) {
+        dlBtn.href = apkUrl;
+        dlBtn.classList.remove('hidden');
+      } else {
+        dlBtn.classList.add('hidden');
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       USERS TABLE
+       ------------------------------------------------------------------------ */
+    function renderUsersTable() {
+      const box = $('admin-users-container');
+      if (!state.loaded.users) {
+        box.innerHTML = renderSkeletonRows(5);
+        return;
+      }
+      const { search, status, page } = state.filters.users;
+      const q = search.trim().toLowerCase();
+
+      const filtered = state.users.filter((u) => {
+        const acctStatus = String(u.accountStatus || u.status || 'active').toLowerCase();
+        const plan = String(u.plan || 'free').toLowerCase();
+        if (q) {
+          const hit = [u.displayName, u.email, u.uid, u.id].some((v) => String(v || '').toLowerCase().includes(q));
+          if (!hit) return false;
+        }
+        if (status === 'active' && acctStatus !== 'active') return false;
+        if (status === 'disabled' && acctStatus !== 'disabled') return false;
+        if (status === 'paid' && plan === 'free') return false;
+        return true;
+      });
+
+      const pg = paginate(filtered, page);
+      state.filters.users.page = pg.current;
+
+      if (pg.slice.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No users found</strong></div>`;
+        $('users-pagination').innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table table-mobile-cards">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Plan</th>
+                <th>APK Usage</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th style="text-align:right;">Manage</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pg.slice.map((u) => {
+                const uid = u.uid || u.id;
+                const acctStatus = u.accountStatus || u.status || 'active';
+                return `
+                  <tr>
+                    <td data-label="User">
+                      <div style="font-weight:700;">${escapeHtml(u.displayName || 'Developer')}</div>
+                      <div class="text-muted" style="font-size:12px;">${escapeHtml(u.email || uid)}</div>
+                    </td>
+                    <td data-label="Plan"><span class="badge badge-primary">${escapeHtml(String(u.plan || 'free').toUpperCase())}</span></td>
+                    <td data-label="Usage" class="mono">${escapeHtml(u.buildsUsed ?? 0)} / ${escapeHtml(u.buildsLimit ?? 5)}</td>
+                    <td data-label="Status">${statusBadgeHtml(acctStatus)}</td>
+                    <td data-label="Joined" class="text-muted">${escapeHtml(formatDate(u.createdAt))}</td>
+                    <td data-label="Manage" style="text-align:right;">
+                      <button type="button" class="btn btn-secondary btn-sm js-manage-user" data-uid="${escapeHtml(uid)}">Edit / Status</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderPagination('users-pagination', pg, (next) => {
+        state.filters.users.page = next;
+        renderUsersTable();
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       PROJECTS DIRECTORY
+       ------------------------------------------------------------------------ */
+    function renderProjectsTable() {
+      const box = $('admin-projects-container');
+      if (!state.loaded.projects) {
+        box.innerHTML = renderSkeletonRows(4);
+        return;
+      }
+      const { search, source, page } = state.filters.projects;
+      const q = search.trim().toLowerCase();
+
+      const filtered = state.projects.filter((p) => {
+        if (q) {
+          const hit = [p.appName, p.packageId, p.userId].some((v) => String(v || '').toLowerCase().includes(q));
+          if (!hit) return false;
+        }
+        if (source !== 'all' && String(p.sourceType || 'html').toLowerCase() !== source) return false;
+        return true;
+      });
+
+      const pg = paginate(filtered, page);
+      state.filters.projects.page = pg.current;
+
+      if (pg.slice.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No projects match filter</strong></div>`;
+        $('projects-pagination').innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table table-mobile-cards">
+            <thead>
+              <tr>
+                <th>App Name</th>
+                <th>Package ID</th>
+                <th>Source</th>
+                <th>Version</th>
+                <th>Owner UID</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pg.slice.map((p) => `
+                <tr>
+                  <td data-label="App"><strong>${escapeHtml(p.appName || 'Untitled')}</strong></td>
+                  <td data-label="Package" class="mono text-muted">${escapeHtml(p.packageId || '—')}</td>
+                  <td data-label="Source"><span class="badge badge-neutral">${escapeHtml(String(p.sourceType || 'html').toUpperCase())}</span></td>
+                  <td data-label="Version" class="mono">v${escapeHtml(p.versionName || '1.0.0')} (${escapeHtml(p.versionCode || 1)})</td>
+                  <td data-label="Owner" class="mono text-muted" style="font-size:11.5px;">${escapeHtml((p.userId || '').slice(0, 12))}…</td>
+                  <td data-label="Created" class="text-muted">${escapeHtml(formatDate(p.createdAt))}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderPagination('projects-pagination', pg, (next) => {
+        state.filters.projects.page = next;
+        renderProjectsTable();
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       PLANS & PAYMENTS
+       ------------------------------------------------------------------------ */
+    function renderPlansList() {
+      const box = $('admin-plans-container');
+      if (!state.loaded.plans) {
+        box.innerHTML = renderSkeletonRows(3);
+        return;
+      }
+      if (state.plans.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No subscription plans defined</strong><p class="text-muted">Click "+ Add Plan" to configure pricing tiers.</p></div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="grid grid-3">
+          ${state.plans.map((pl) => `
+            <div style="padding:16px; border-radius:var(--radius-md); border:1px solid var(--border); background:var(--bg-input); display:grid; gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${escapeHtml(pl.name || pl.id)}</strong>
+                <span class="badge ${pl.releaseApkAllowed !== false ? 'badge-success' : 'badge-neutral'}">${pl.releaseApkAllowed !== false ? 'Release APK' : 'Debug Only'}</span>
+              </div>
+              <div class="font-display" style="font-size:22px; font-weight:800;">$${escapeHtml(pl.price ?? 0)}<span class="text-muted" style="font-size:12px; font-weight:500;"> / mo</span></div>
+              <div class="text-muted" style="font-size:12.5px;">${escapeHtml(pl.buildsLimit ?? 5)} APK builds / month</div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm js-edit-plan" data-id="${escapeHtml(pl.id)}">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm js-delete-plan" data-id="${escapeHtml(pl.id)}" data-name="${escapeHtml(pl.name || pl.id)}">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderPaymentsTable() {
+      const box = $('admin-payments-container');
+      if (!state.loaded.payments) {
+        box.innerHTML = renderSkeletonRows(4);
+        return;
+      }
+      const { search, status, page } = state.filters.payments;
+      const q = search.trim().toLowerCase();
+
+      const filtered = state.payments.filter((p) => {
+        const s = String(p.status || 'completed').toLowerCase();
+        if (q) {
+          const hit = [p.userId, p.userEmail, p.id, p.transactionId, p.planName].some((v) => String(v || '').toLowerCase().includes(q));
+          if (!hit) return false;
+        }
+        if (status !== 'all' && s !== status) return false;
+        return true;
+      });
+
+      const pg = paginate(filtered, page);
+      state.filters.payments.page = pg.current;
+
+      if (pg.slice.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No payment records found</strong></div>`;
+        $('payments-pagination').innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table table-mobile-cards">
+            <thead>
+              <tr>
+                <th>Transaction</th>
+                <th>User</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pg.slice.map((pay) => `
+                <tr>
+                  <td data-label="Transaction" class="mono" style="font-size:11.5px;">${escapeHtml(pay.transactionId || pay.id.slice(0, 12))}</td>
+                  <td data-label="User">${escapeHtml(pay.userEmail || pay.userId || '—')}</td>
+                  <td data-label="Plan">${escapeHtml(pay.planName || pay.description || '—')}</td>
+                  <td data-label="Amount" class="mono"><strong>$${escapeHtml(pay.amount ?? '0.00')}</strong></td>
+                  <td data-label="Status">${statusBadgeHtml(pay.status || 'completed')}</td>
+                  <td data-label="Date" class="text-muted">${escapeHtml(formatDate(pay.createdAt))}</td>
+                  <td data-label="Action" style="text-align:right;">
+                    <div style="display:inline-flex; gap:6px;">
+                      ${String(pay.status).toLowerCase() === 'pending'
+                        ? `<button type="button" class="btn btn-success btn-sm js-payment-status" data-id="${escapeHtml(pay.id)}" data-status="completed">Verify</button>`
+                        : ''}
+                      ${String(pay.status).toLowerCase() === 'completed'
+                        ? `<button type="button" class="btn btn-danger btn-sm js-payment-status" data-id="${escapeHtml(pay.id)}" data-status="refunded">Mark Refunded</button>`
+                        : ''}
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderPagination('payments-pagination', pg, (next) => {
+        state.filters.payments.page = next;
+        renderPaymentsTable();
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       SUPPORT TICKETS
+       ------------------------------------------------------------------------ */
+    function renderTicketsTable() {
+      const box = $('admin-tickets-container');
+      const openCount = state.tickets.filter((t) => ['open', 'in_progress'].includes(String(t.status || 'open').toLowerCase())).length;
+      const badge = $('nav-open-tickets-badge');
+      badge.textContent = String(openCount);
+      badge.classList.toggle('hidden', openCount === 0);
+
+      if (!state.loaded.tickets) {
+        box.innerHTML = renderSkeletonRows(4);
+        return;
+      }
+
+      const { search, status, page } = state.filters.tickets;
+      const q = search.trim().toLowerCase();
+
+      const filtered = state.tickets.filter((t) => {
+        const s = String(t.status || 'open').toLowerCase();
+        if (q) {
+          const hit = [t.subject, t.userEmail, t.category, t.message].some((v) => String(v || '').toLowerCase().includes(q));
+          if (!hit) return false;
+        }
+        if (status !== 'all' && s !== status) return false;
+        return true;
+      });
+
+      const pg = paginate(filtered, page);
+      state.filters.tickets.page = pg.current;
+
+      if (pg.slice.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No support tickets found</strong></div>`;
+        $('tickets-pagination').innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table table-mobile-cards">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>User</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pg.slice.map((t) => `
+                <tr>
+                  <td data-label="Subject">
+                    <strong>${escapeHtml(t.subject || 'Ticket')}</strong>
+                    <div class="text-muted" style="font-size:11.5px;">${escapeHtml(t.category || 'general')}</div>
+                  </td>
+                  <td data-label="User">${escapeHtml(t.userEmail || t.userId || '—')}</td>
+                  <td data-label="Priority">${statusBadgeHtml(t.priority || 'normal')}</td>
+                  <td data-label="Status">${statusBadgeHtml(t.status || 'open')}</td>
+                  <td data-label="Created" class="text-muted">${escapeHtml(formatDateTime(t.createdAt))}</td>
+                  <td data-label="Action" style="text-align:right;">
+                    <button type="button" class="btn btn-secondary btn-sm js-open-ticket" data-id="${escapeHtml(t.id)}">Reply / Update</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderPagination('tickets-pagination', pg, (next) => {
+        state.filters.tickets.page = next;
+        renderTicketsTable();
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       NOTIFICATIONS, APPWRITE ASSETS, ROLES, SETTINGS & LOGS
+       ------------------------------------------------------------------------ */
+    function renderAdminNotifsHistory() {
+      const box = $('admin-notifs-history');
+      if (!state.loaded.notifications) {
+        box.innerHTML = renderSkeletonRows(3);
+        return;
+      }
+      if (state.notifications.length === 0) {
+        box.innerHTML = `<div class="empty-state"><span class="text-muted">No notifications dispatched yet.</span></div>`;
+        return;
+      }
+      box.innerHTML = state.notifications.slice(0, 12).map((n) => `
+        <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong style="font-size:13px;">${escapeHtml(n.title || 'Notification')}</strong>
+            <span class="text-muted" style="font-size:11.5px;">${escapeHtml(formatDateTime(n.createdAt))}</span>
+          </div>
+          <div class="text-secondary" style="font-size:12.5px;">${escapeHtml(n.message || '')}</div>
+          <div class="mono text-muted" style="font-size:11px;">User: ${escapeHtml(n.userId || 'Broadcast')}</div>
+        </div>
+      `).join('');
+    }
+
+    async function loadAppwriteAssets() {
+      const box = $('admin-assets-container');
+      box.innerHTML = renderSkeletonRows(4);
+      try {
+        const res = await callAdminApi('/api/admin/assets');
+        state.assets = Array.isArray(res?.files) ? res.files : [];
+        state.loaded.assets = true;
+        renderAssetsGrid();
+      } catch (err) {
+        state.loaded.assets = true;
+        box.innerHTML = `<div class="empty-state"><strong class="text-danger">Unable to load Appwrite Storage files</strong><p class="text-muted">${escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    function renderAssetsGrid() {
+      const box = $('admin-assets-container');
+      const q = state.filters.assets.search.trim().toLowerCase();
+      const filtered = state.assets.filter((f) =>
+        !q || [f.name, f.$id, f.id].some((v) => String(v || '').toLowerCase().includes(q))
+      );
+      $('assets-stats-badge').textContent = `${filtered.length} files`;
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No Appwrite assets found</strong></div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="asset-grid">
+          ${filtered.map((f) => {
+            const fid = f.$id || f.id;
+            const previewUrl = sanitizeUrl(f.previewUrl || f.url || '');
+            const isImg = String(f.mimeType || '').startsWith('image/');
+            return `
+              <div class="asset-card">
+                <div class="asset-thumb">
+                  ${isImg && previewUrl
+                    ? `<img src="${escapeHtml(previewUrl)}" alt="${escapeHtml(f.name || fid)}" loading="lazy" />`
+                    : `<span class="mono text-muted" style="font-size:12px;">${escapeHtml(f.mimeType || 'FILE')}</span>`}
+                </div>
+                <div style="padding:12px; display:grid; gap:6px;">
+                  <div class="text-truncate" style="font-weight:700; font-size:13px;" title="${escapeHtml(f.name || fid)}">${escapeHtml(f.name || fid)}</div>
+                  <div class="mono text-muted" style="font-size:11px;">${escapeHtml(formatBytes(f.sizeOriginal || f.size || 0))}</div>
+                  <div style="display:flex; gap:6px; margin-top:4px;">
+                    ${previewUrl ? `<a href="${escapeHtml(previewUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="flex:1;">Open</a>` : ''}
+                    <button type="button" class="btn btn-danger btn-sm js-delete-asset" data-id="${escapeHtml(fid)}" data-name="${escapeHtml(f.name || fid)}">Delete</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function populateSettingsForm(data) {
+      if (data.brandName) $('ws-brand-name').value = data.brandName;
+      if (data.tagline) $('ws-tagline').value = data.tagline;
+      if (data.supportEmail !== undefined) $('ws-support-email').value = data.supportEmail;
+      if (data.announcement !== undefined) $('ws-announcement').value = data.announcement;
+      $('ws-maintenance').checked = Boolean(data.maintenanceMode);
+      $('ws-signups').checked = data.signupsEnabled !== false;
+      $('ws-release-apk').checked = data.releaseApkEnabled !== false;
+      if (data.freeMonthlyQuota !== undefined) $('ws-free-quota').value = data.freeMonthlyQuota;
+    }
+
+    function renderRolesList() {
+      const box = $('admin-roles-list');
+      if (!state.loaded.roles) {
+        box.innerHTML = renderSkeletonRows(3);
+        return;
+      }
+      if (state.roles.length === 0) {
+        box.innerHTML = `<div class="empty-state"><span class="text-muted">No admin role documents listed.</span></div>`;
+        return;
+      }
+      box.innerHTML = state.roles.map((r) => `
+        <div style="padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div style="min-width:0;">
+            <div style="font-weight:700;">${escapeHtml(r.email || r.uid || r.id)}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+              <span class="badge badge-primary">${escapeHtml(r.role || 'admin')}</span>
+              ${(r.permissions || []).map((p) => `<span class="badge badge-neutral">${escapeHtml(p)}</span>`).join('')}
+            </div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm js-revoke-role" data-uid="${escapeHtml(r.uid || r.id)}" data-email="${escapeHtml(r.email || r.id)}">Revoke</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAuditLogsTable() {
+      const box = $('admin-logs-container');
+      if (!state.loaded.auditLogs) {
+        box.innerHTML = renderSkeletonRows(5);
+        return;
+      }
+      const { search, page } = state.filters.logs;
+      const q = search.trim().toLowerCase();
+
+      const filtered = state.auditLogs.filter((l) =>
+        !q || [l.adminEmail, l.adminUid, l.action, l.targetId, l.details].some((v) => String(v || '').toLowerCase().includes(q))
+      );
+
+      const pg = paginate(filtered, page);
+      state.filters.logs.page = pg.current;
+
+      if (pg.slice.length === 0) {
+        box.innerHTML = `<div class="empty-state"><strong>No matching audit logs</strong></div>`;
+        $('logs-pagination').innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table table-mobile-cards">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Administrator</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pg.slice.map((l) => `
+                <tr>
+                  <td data-label="Time" class="text-muted">${escapeHtml(formatDateTime(l.createdAt))}</td>
+                  <td data-label="Admin">${escapeHtml(l.adminEmail || l.adminUid || '—')}</td>
+                  <td data-label="Action"><span class="badge badge-info">${escapeHtml(l.action || 'action')}</span></td>
+                  <td data-label="Target" class="mono" style="font-size:11.5px;">${escapeHtml(l.targetId || '—')}</td>
+                  <td data-label="Details" class="text-secondary">${escapeHtml(l.details || '—')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderPagination('logs-pagination', pg, (next) => {
+        state.filters.logs.page = next;
+        renderAuditLogsTable();
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       AUTH FLOW & BOOTSTRAP
+       ------------------------------------------------------------------------ */
+    function showAuthAlert(msg, type = 'error') {
+      const box = $('auth-alert');
+      box.className = '';
+      box.textContent = msg;
+      box.style.background = type === 'success' ? 'var(--accent-soft)' : 'var(--danger-soft)';
+      box.style.color = type === 'success' ? 'var(--accent)' : 'var(--danger)';
+      box.style.border = `1px solid ${type === 'success' ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)'}`;
+    }
+
+    async function handleAuthenticatedAdminCheck(user) {
+      $('admin-login-form').classList.add('hidden');
+      $('access-denied-panel').classList.add('hidden');
+      try {
+        const session = await verifyAdminSessionServerSide();
+        $('auth-screen').classList.add('hidden');
+        $('dashboard-shell').classList.remove('hidden');
+
+        const name = session.displayName || user.displayName || user.email || 'Admin';
+        $('sidebar-admin-name').textContent = name;
+        $('sidebar-admin-role').textContent = String(session.role || 'admin').toUpperCase();
+        $('topbar-role-badge').textContent = `Verified · ${String(session.role || 'admin').replace('_', ' ')}`;
+        $('sidebar-admin-avatar').textContent = name.charAt(0).toUpperCase();
+
+        subscribeAdminFirestore();
+        const hash = window.location.hash.replace('#', '');
+        switchView(VIEW_TITLES[hash] ? hash : 'overview');
+      } catch (err) {
+        cleanupListeners();
+        $('dashboard-shell').classList.add('hidden');
+        $('auth-screen').classList.remove('hidden');
+        $('access-denied-panel').classList.remove('hidden');
+        $('access-denied-reason').textContent = err.message || 'Server-side admin verification failed.';
+      }
+    }
+
+    function bindEvents() {
+      $$('.js-year').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
+      // Theme & Drawer
+      $('theme-toggle-btn').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
+      $('menu-toggle-btn').addEventListener('click', () => openDrawer(true));
+      $('sidebar-close-btn').addEventListener('click', () => openDrawer(false));
+      $('drawer-backdrop').addEventListener('click', () => openDrawer(false));
+
+      $$('.sidebar-nav .nav-item, .js-nav-link').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (el.dataset.view) switchView(el.dataset.view);
+        });
+      });
+
+      // Auth Controls
+      $('toggle-pw-btn').addEventListener('click', () => {
+        const inp = $('admin-login-password');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      $('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!auth || state.inFlight.auth) return;
+        $('auth-alert').classList.add('hidden');
+        const email = $('admin-login-email').value.trim();
+        const pw = $('admin-login-password').value;
+        if (!email || !pw) {
+          showAuthAlert('Enter your administrator email and password.');
+          return;
+        }
+        state.inFlight.auth = true;
+        setBtnLoading($('admin-login-btn'), true, 'Authenticating…');
+        try {
+          await signInWithEmailAndPassword(auth, email, pw);
+        } catch (err) {
+          showAuthAlert(err.message || 'Sign in failed.');
+        } finally {
+          state.inFlight.auth = false;
+          setBtnLoading($('admin-login-btn'), false);
+        }
+      });
+
+      $('admin-google-btn').addEventListener('click', async () => {
+        if (!auth || state.inFlight.auth) return;
+        state.inFlight.auth = true;
+        setBtnLoading($('admin-google-btn'), true, 'Verifying…');
+        try {
+          await signInWithPopup(auth, new GoogleAuthProvider());
+        } catch (err) {
+          showAuthAlert(err.message || 'Google authentication failed.');
+        } finally {
+          state.inFlight.auth = false;
+          setBtnLoading($('admin-google-btn'), false);
+        }
+      });
+
+      $('admin-forgot-pw').addEventListener('click', async () => {
+        if (!auth) return;
+        const email = $('admin-login-email').value.trim();
+        if (!email) {
+          showAuthAlert('Enter your admin email first.');
+          return;
+        }
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showAuthAlert('Password reset link sent.', 'success');
+        } catch (err) {
+          showAuthAlert(err.message || 'Failed to send reset link.');
+        }
+      });
+
+      $('retry-verify-btn').addEventListener('click', async () => {
+        if (!state.user) return;
+        setBtnLoading($('retry-verify-btn'), true, 'Checking…');
+        await handleAuthenticatedAdminCheck(state.user);
+        setBtnLoading($('retry-verify-btn'), false);
+      });
+
+      const doSignOut = async () => {
+        if (!auth) return;
+        cleanupListeners();
+        state.adminSession = null;
+        await signOut(auth);
+      };
+      $('denied-signout-btn').addEventListener('click', doSignOut);
+      $('logout-btn').addEventListener('click', doSignOut);
+
+      // Global Refresh
+      $('global-refresh-btn').addEventListener('click', async () => {
+        if (state.currentView === 'assets') await loadAppwriteAssets();
+        showToast('Workspace synchronized with live backend.', 'info');
+      });
+
+      // Debounced Searches & Pill Filters
+      const bindFilterBar = (searchId, tabsId, filterKey, renderFn) => {
+        $(searchId).addEventListener('input', debounce((e) => {
+          state.filters[filterKey].search = e.target.value || '';
+          state.filters[filterKey].page = 1;
+          renderFn();
+        }, 280));
+        if (tabsId) {
+          $$( `#${tabsId} .pill-tab`).forEach((tab) => {
+            tab.addEventListener('click', () => {
+              const prop = filterKey === 'projects' ? 'source' : 'status';
+              state.filters[filterKey][prop] = tab.dataset.filter;
+              state.filters[filterKey].page = 1;
+              $$(`#${tabsId} .pill-tab`).forEach((t) => t.classList.toggle('active', t === tab));
+              renderFn();
+            });
+          });
+        }
+      };
+
+      bindFilterBar('builds-search', 'builds-filter-tabs', 'builds', renderBuildsTable);
+      bindFilterBar('users-search', 'users-filter-tabs', 'users', renderUsersTable);
+      bindFilterBar('projects-search', 'projects-filter-tabs', 'projects', renderProjectsTable);
+      bindFilterBar('payments-search', 'payments-filter-tabs', 'payments', renderPaymentsTable);
+      bindFilterBar('tickets-search', 'tickets-filter-tabs', 'tickets', renderTicketsTable);
+      bindFilterBar('logs-search', null, 'logs', renderAuditLogsTable);
+
+      $('assets-search').addEventListener('input', debounce((e) => {
+        state.filters.assets.search = e.target.value || '';
+        renderAssetsGrid();
+      }, 250));
+
+      // Delegated Table & Card Actions
+      document.addEventListener('click', async (e) => {
+        const openBuild = e.target.closest('.js-open-build');
+        if (openBuild) {
+          const b = state.builds.find((x) => x.id === openBuild.dataset.id);
+          if (b) {
+            populateBuildModal(b);
+            openModal('build-modal');
+          }
+          return;
+        }
+
+        const cancelBuild = e.target.closest('.js-cancel-build');
+        if (cancelBuild) {
+          const id = cancelBuild.dataset.id;
+          askConfirm({
+            title: 'Cancel APK Build',
+            message: 'Request cancellation of this GitHub Actions APK build job?',
+            okText: 'Cancel Job',
+            onConfirm: async () => {
+              try {
+                await callAdminApi(`/api/admin/builds/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
+                showToast('Cancellation dispatched.', 'success');
+              } catch (err) { showToast(err.message, 'error'); }
+            }
+          });
+          return;
+        }
+
+        const retryBuild = e.target.closest('.js-retry-build');
+        if (retryBuild) {
+          const id = retryBuild.dataset.id;
+          try {
+            await callAdminApi(`/api/admin/builds/${encodeURIComponent(id)}/retry`, { method: 'POST' });
+            showToast('Build re-queued on GitHub Actions.', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          return;
+        }
+
+        const manageUser = e.target.closest('.js-manage-user');
+        if (manageUser) {
+          const uid = manageUser.dataset.uid;
+          const u = state.users.find((x) => (x.uid || x.id) === uid);
+          if (u) {
+            $('um-uid').value = uid;
+            $('um-name').textContent = u.displayName || 'Developer';
+            $('um-email').textContent = u.email || uid;
+            $('um-status').value = u.accountStatus || u.status || 'active';
+            $('um-plan').value = u.plan || 'free';
+            $('um-limit').value = u.buildsLimit ?? 5;
+            openModal('user-modal');
+          }
+          return;
+        }
+
+        const editPlan = e.target.closest('.js-edit-plan');
+        if (editPlan) {
+          const p = state.plans.find((x) => x.id === editPlan.dataset.id);
+          if (p) {
+            $('pm-id').value = p.id;
+            $('pm-name').value = p.name || '';
+            $('pm-price').value = p.price ?? 0;
+            $('pm-limit').value = p.buildsLimit ?? 10;
+            $('pm-release').checked = p.releaseApkAllowed !== false;
+            openModal('plan-modal');
+          }
+          return;
+        }
+
+        const delPlan = e.target.closest('.js-delete-plan');
+        if (delPlan) {
+          const id = delPlan.dataset.id;
+          askConfirm({
+            title: 'Delete Plan',
+            message: `Delete subscription plan "${delPlan.dataset.name}"?`,
+            onConfirm: async () => {
+              try {
+                await callAdminApi(`/api/admin/plans/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                showToast('Plan deleted.', 'success');
+              } catch (err) { showToast(err.message, 'error'); }
+            }
+          });
+          return;
+        }
+
+        const payStatus = e.target.closest('.js-payment-status');
+        if (payStatus) {
+          const { id, status } = payStatus.dataset;
+          askConfirm({
+            title: 'Update Payment Status',
+            message: `Mark payment ${id} as "${status}"?`,
+            okText: 'Update Status',
+            onConfirm: async () => {
+              try {
+                await callAdminApi(`/api/admin/payments/${encodeURIComponent(id)}`, { method: 'PATCH', body: { status } });
+                showToast('Payment updated.', 'success');
+              } catch (err) { showToast(err.message, 'error'); }
+            }
+          });
+          return;
+        }
+
+        const openTicket = e.target.closest('.js-open-ticket');
+        if (openTicket) {
+          const t = state.tickets.find((x) => x.id === openTicket.dataset.id);
+          if (t) {
+            $('tm-id').value = t.id;
+            $('tm-title').textContent = t.subject || 'Support Ticket';
+            $('tm-user').textContent = t.userEmail || t.userId || 'User';
+            $('tm-meta').textContent = `${t.category || 'general'} · ${t.priority || 'normal'}`;
+            $('tm-message').textContent = t.message || '';
+            $('tm-status').value = t.status || 'open';
+            $('tm-reply').value = t.adminReply || '';
+            const attWrap = $('tm-attachment-wrap');
+            const attUrl = sanitizeUrl(t.attachmentUrl || '');
+            if (attUrl) {
+              attWrap.innerHTML = `<a href="${escapeHtml(attUrl)}" target="_blank" rel="noopener noreferrer" class="text-accent" style="font-size:12.5px; text-decoration:underline;">Open user screenshot</a>`;
+              attWrap.classList.remove('hidden');
+            } else {
+              attWrap.classList.add('hidden');
+            }
+            openModal('ticket-modal');
+          }
+          return;
+        }
+
+        const delAsset = e.target.closest('.js-delete-asset');
+        if (delAsset) {
+          const id = delAsset.dataset.id;
+          askConfirm({
+            title: 'Delete Appwrite Image',
+            message: `Permanently delete "${delAsset.dataset.name}" from Appwrite Storage?`,
+            okText: 'Delete File',
+            onConfirm: async () => {
+              try {
+                await callAdminApi(`/api/admin/assets/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                showToast('File removed from Appwrite Storage.', 'success');
+                await loadAppwriteAssets();
+              } catch (err) { showToast(err.message, 'error'); }
+            }
+          });
+          return;
+        }
+
+        const revokeRole = e.target.closest('.js-revoke-role');
+        if (revokeRole) {
+          const uid = revokeRole.dataset.uid;
+          askConfirm({
+            title: 'Revoke Admin Access',
+            message: `Revoke administrator privileges for ${revokeRole.dataset.email}?`,
+            okText: 'Revoke Role',
+            onConfirm: async () => {
+              try {
+                await callAdminApi(`/api/admin/roles/${encodeURIComponent(uid)}`, { method: 'DELETE' });
+                showToast('Admin role revoked.', 'success');
+              } catch (err) { showToast(err.message, 'error'); }
+            }
+          });
+        }
+      });
+
+      // Modal Build Actions
+      $('bm-sync-btn').addEventListener('click', async () => {
+        if (!state.activeBuildId) return;
+        setBtnLoading($('bm-sync-btn'), true, 'Syncing…');
+        try {
+          const res = await callAdminApi(`/api/admin/builds/${encodeURIComponent(state.activeBuildId)}/sync`, { method: 'POST' });
+          if (res?.build) populateBuildModal(res.build);
+          showToast('Synced with GitHub Actions.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('bm-sync-btn'), false); }
+      });
+
+      $('bm-cancel-btn').addEventListener('click', () => {
+        if (!state.activeBuildId) return;
+        const id = state.activeBuildId;
+        askConfirm({
+          title: 'Cancel APK Build',
+          message: 'Cancel this active build job?',
+          onConfirm: async () => {
+            try {
+              await callAdminApi(`/api/admin/builds/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
+              showToast('Cancellation requested.', 'success');
+            } catch (err) { showToast(err.message, 'error'); }
+          }
+        });
+      });
+
+      $('bm-retry-btn').addEventListener('click', async () => {
+        if (!state.activeBuildId) return;
+        try {
+          await callAdminApi(`/api/admin/builds/${encodeURIComponent(state.activeBuildId)}/retry`, { method: 'POST' });
+          showToast('Build re-queued.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+      });
+
+      $('sync-all-builds-btn').addEventListener('click', async () => {
+        setBtnLoading($('sync-all-builds-btn'), true, 'Syncing…');
+        try {
+          await callAdminApi('/api/admin/builds/sync-active', { method: 'POST' });
+          showToast('Active builds synced.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('sync-all-builds-btn'), false); }
+      });
+
+      // User Manage Submit
+      $('user-manage-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const uid = $('um-uid').value;
+        setBtnLoading($('um-save-btn'), true, 'Saving…');
+        try {
+          await callAdminApi(`/api/admin/users/${encodeURIComponent(uid)}`, {
+            method: 'PATCH',
+            body: {
+              accountStatus: $('um-status').value,
+              plan: $('um-plan').value,
+              buildsLimit: Number($('um-limit').value || 0)
+            }
+          });
+          closeModal('user-modal');
+          showToast('User account updated.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('um-save-btn'), false); }
+      });
+
+      // Plans CRUD
+      $('new-plan-btn').addEventListener('click', () => {
+        $('plan-editor-form').reset();
+        $('pm-id').value = '';
+        $('pm-release').checked = true;
+        openModal('plan-modal');
+      });
+
+      $('plan-editor-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = $('pm-id').value.trim();
+        const payload = {
+          name: $('pm-name').value.trim(),
+          price: Number($('pm-price').value || 0),
+          buildsLimit: Number($('pm-limit').value || 5),
+          releaseApkAllowed: $('pm-release').checked
+        };
+        setBtnLoading($('pm-save-btn'), true, 'Saving…');
+        try {
+          await callAdminApi(id ? `/api/admin/plans/${encodeURIComponent(id)}` : '/api/admin/plans', {
+            method: id ? 'PUT' : 'POST',
+            body: payload
+          });
+          closeModal('plan-modal');
+          showToast('Subscription plan saved.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('pm-save-btn'), false); }
+      });
+
+      // Support Reply Submit
+      $('ticket-reply-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = $('tm-id').value;
+        setBtnLoading($('tm-save-btn'), true, 'Sending…');
+        try {
+          await callAdminApi(`/api/admin/tickets/${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            body: {
+              status: $('tm-status').value,
+              adminReply: $('tm-reply').value.trim()
+            }
+          });
+          closeModal('ticket-modal');
+          showToast('Ticket updated & reply sent.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('tm-save-btn'), false); }
+      });
+
+      // Notifications Broadcast
+      $('notif-target-type').addEventListener('change', (e) => {
+        $('notif-uid-group').classList.toggle('hidden', e.target.value !== 'user');
+      });
+
+      $('admin-notif-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = $('notif-title').value.trim();
+        const message = $('notif-message').value.trim();
+        if (!title || !message) {
+          showToast('Enter notification title and message.', 'error');
+          return;
+        }
+        setBtnLoading($('notif-send-btn'), true, 'Dispatching…');
+        try {
+          await callAdminApi('/api/admin/notifications/send', {
+            method: 'POST',
+            body: {
+              targetType: $('notif-target-type').value,
+              targetUid: $('notif-target-uid').value.trim() || null,
+              title,
+              message
+            }
+          });
+          $('admin-notif-form').reset();
+          $('notif-uid-group').classList.add('hidden');
+          showToast('Notification dispatched.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('notif-send-btn'), false); }
+      });
+
+      // Appwrite Assets Refresh & Upload
+      $('refresh-assets-btn').addEventListener('click', loadAppwriteAssets);
+      $('admin-asset-upload').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('kind', 'admin_branding');
+        try {
+          await callAdminApi('/api/admin/assets/upload', { method: 'POST', body: fd, isFormData: true });
+          showToast('Asset uploaded to Appwrite Storage.', 'success');
+          await loadAppwriteAssets();
+        } catch (err) { showToast(err.message, 'error'); }
+        e.target.value = '';
+      });
+
+      // Website & Branding Settings Save
+      $('admin-settings-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setBtnLoading($('ws-save-btn'), true, 'Saving…');
+        try {
+          await callAdminApi('/api/admin/settings', {
+            method: 'PUT',
+            body: {
+              brandName: $('ws-brand-name').value.trim() || 'LINKO',
+              tagline: $('ws-tagline').value.trim() || 'Build Your Android App, Simply.',
+              supportEmail: $('ws-support-email').value.trim(),
+              announcement: $('ws-announcement').value.trim(),
+              maintenanceMode: $('ws-maintenance').checked,
+              signupsEnabled: $('ws-signups').checked,
+              releaseApkEnabled: $('ws-release-apk').checked,
+              freeMonthlyQuota: Number($('ws-free-quota').value || 5)
+            }
+          });
+          showToast('Website & branding settings saved.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('ws-save-btn'), false); }
+      });
+
+      // Admin Roles Form
+      $('admin-role-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const target = $('role-target-email').value.trim();
+        if (!target) return;
+        setBtnLoading($('role-save-btn'), true, 'Saving…');
+        try {
+          await callAdminApi('/api/admin/roles', {
+            method: 'POST',
+            body: {
+              target,
+              role: $('role-level').value,
+              permissions: $$('.js-role-perm:checked').map((c) => c.value)
+            }
+          });
+          $('admin-role-form').reset();
+          showToast('Admin role updated.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { setBtnLoading($('role-save-btn'), false); }
+      });
+
+      // Modal Close Handlers
+      $$('.js-close-modal').forEach((btn) => btn.addEventListener('click', () => closeModal(btn.dataset.modal)));
+      $$('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); }));
+
+      window.addEventListener('beforeunload', cleanupListeners);
+    }
+
+    function bootstrap() {
+      applyTheme(state.theme);
+      bindEvents();
+
+      const hideLoader = () => {
+        const l = $('app-loader');
+        l.classList.add('fade-out');
+        setTimeout(() => l.classList.add('hidden'), 250);
+      };
+
+      if (!isFirebaseConfigured() || !isWorkerConfigured()) {
+        $('auth-config-warning').classList.remove('hidden');
+        $('auth-screen').classList.remove('hidden');
+        hideLoader();
+        return;
+      }
+
+      try {
+        firebaseApp = initializeApp(LINKO_CONFIG.firebase);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+
+        onAuthStateChanged(auth, async (user) => {
+          state.user = user;
+          if (user) {
+            await handleAuthenticatedAdminCheck(user);
+          } else {
+            cleanupListeners();
+            state.adminSession = null;
+            $('dashboard-shell').classList.add('hidden');
+            $('auth-screen').classList.remove('hidden');
+            $('access-denied-panel').classList.add('hidden');
+            $('admin-login-form').classList.remove('hidden');
+          }
+          hideLoader();
+        });
+      } catch (err) {
+        console.error('LINKO Admin init error:', err);
+        $('auth-config-warning').classList.remove('hidden');
+        $('auth-screen').classList.remove('hidden');
+        hideLoader();
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
